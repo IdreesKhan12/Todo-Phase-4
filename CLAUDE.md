@@ -264,6 +264,8 @@ See `.specify/memory/constitution.md` for code quality, testing, performance, se
 - N/A (frontend-only — no schema changes) (006-public-layout-auth-pages)
 - Python 3.9+ (backend), TypeScript (frontend Next.js 14) + FastAPI, SQLModel, OpenAI Agents SDK (backend); React 18, Next.js App Router (frontend) (007-conversation-title-logic)
 - Neon Serverless PostgreSQL (existing `conversation` table — add `title` column) (007-conversation-title-logic)
+- Python 3.12 (backend), Node.js 18 / TypeScript (frontend) + FastAPI 0.115+, SQLModel 0.0.22+, Next.js 14.0.4, React 18.2, Docker, Minikube, Helm 3, kubectl-ai, kagent (008-local-k8s-deployment)
+- Neon Serverless PostgreSQL (external, no changes) (008-local-k8s-deployment)
 
 ## Recent Changes
 - 002-frontend-integration: Added JavaScript/TypeScript (Next.js 16+), React 18+ + Next.js 16+, React 18+, Better Auth, axios, Tailwind CSS

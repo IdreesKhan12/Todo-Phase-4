@@ -1,0 +1,61 @@
+# Todo Chatbot Helm Chart — Configuration Values
+# All deployment parameters are managed through this file (FR-009)
+
+# Frontend Configuration (Next.js)
+frontend:
+  replicaCount: 2  # Minimum 2 replicas per FR-004
+
+  image:
+    repository: todo-chatbot-frontend
+    tag: latest
+    pullPolicy: Never  # Local images only — no public registry
+
+  service:
+    type: NodePort
+    port: 3000
+    targetPort: 3000
+    nodePort: 30080  # Fixed NodePort for predictable access
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  env:
+    # REQUIRED: Set at install time via --set frontend.env.apiBaseUrl=...
+    apiBaseUrl: ""
+
+# Backend Configuration (FastAPI)
+backend:
+  replicaCount: 1  # Minimum 1 replica per FR-005
+
+  image:
+    repository: todo-chatbot-backend
+    tag: latest
+    pullPolicy: Never  # Local images only — no public registry
+
+  service:
+    type: NodePort
+    port: 8000
+    targetPort: 8000
+    nodePort: 30800  # Fixed NodePort for predictable access
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  env:
+    # REQUIRED: Set at install time via --set flags (SENSITIVE — never commit values)
+    databaseUrl: ""
+    betterAuthSecret: ""
+    openaiApiKey: ""
+    # Non-sensitive configuration
+    environment: "production"
+    debug: "false"
